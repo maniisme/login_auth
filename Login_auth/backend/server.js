@@ -13,20 +13,14 @@ app.use(bodyParser.json());
 app.use(express.static(path.join(__dirname, '../frontend')));
 
 const logFile = path.join(__dirname, 'loginLogs.json');
-const contentFile = path.join(__dirname, 'content.json');
+// contentFile removed (no longer used)
 const usersFile = path.join(__dirname, 'users.json');
 
 // Ensure storage files exist
 if (!fs.existsSync(logFile)) fs.writeFileSync(logFile, '[]');
 if (!fs.existsSync(usersFile)) fs.writeFileSync(usersFile, '{}');
 
-// Load innovation content
-app.get('/api/content', (req, res) => {
-  fs.readFile(contentFile, 'utf8', (err, data) => {
-    if (err) return res.status(500).json({ error: 'Failed to read content' });
-    res.json(JSON.parse(data));
-  });
-});
+// Removed /api/content endpoint (no longer used)
 
 // Create account (stores hashed password)
 app.post('/api/signup', (req, res) => {
