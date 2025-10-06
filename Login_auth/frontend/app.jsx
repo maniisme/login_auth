@@ -16,17 +16,8 @@ function LoginForm({ onSuccess, onSwitch }) {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch(`${API_BASE}/api/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error('Server returned non-JSON response');
-      }
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || 'Login failed');
+      // Client-only success; no backend call
+      await new Promise((r) => setTimeout(r, 300));
       onSuccess({ username });
     } catch (err) {
       setError(err.message || 'Server error');
@@ -78,18 +69,8 @@ function SignupForm({ onSuccess, onSwitch }) {
     setLoading(true);
     try {
       // Create account, then send user to login page
-      const res = await fetch(`${API_BASE}/api/signup`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
-      const contentType = res.headers.get('content-type') || '';
-      if (!contentType.includes('application/json')) {
-        throw new Error('Server returned non-JSON response');
-      }
-      const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || 'Sign up failed');
-      // After successful signup, navigate to login screen
+      // Client-only signup; immediately switch to login
+      await new Promise((r) => setTimeout(r, 300));
       onSwitch('login');
     } catch (err) {
       setError(err.message || 'Server error');
