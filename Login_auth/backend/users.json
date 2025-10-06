@@ -10,5 +10,9 @@
   "hello1": {
     "passwordHash": "$2b$10$Xy0m8mEVefb/6DOEYGw5JeazP0INvxxlrNoKhxrhznXTotxzuOu.W",
     "createdAt": "2025-10-06T16:10:20.511Z"
+  },
+  "were": {
+    "passwordHash": "$2b$10$GUXAEzJWWMtq.wfcsoaH6u7PuRcPE6ZINiQt86kdLVrp4q.u.JSiy",
+    "createdAt": "2025-10-06T16:19:53.732Z"
   }
 }
