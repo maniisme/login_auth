@@ -1,6 +1,9 @@
 /* global React, ReactDOM */
 
 const { useState, useEffect } = React;
+const API_BASE = (typeof window.__API_BASE__ === 'string' && window.__API_BASE__.length)
+  ? window.__API_BASE__
+  : (location.protocol.startsWith('http') ? '' : 'http://localhost:3000');
 
 function LoginForm({ onSuccess, onSwitch }) {
   const [username, setUsername] = useState('');
@@ -13,7 +16,7 @@ function LoginForm({ onSuccess, onSwitch }) {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('http://localhost:3000/api/login', {
+      const res = await fetch(`${API_BASE}/api/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
@@ -75,7 +78,7 @@ function SignupForm({ onSuccess, onSwitch }) {
     setLoading(true);
     try {
       // Create account, then send user to login page
-      const res = await fetch('http://localhost:3000/api/signup', {
+      const res = await fetch(`${API_BASE}/api/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
