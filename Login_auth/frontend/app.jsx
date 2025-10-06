@@ -13,11 +13,15 @@ function LoginForm({ onSuccess, onSwitch }) {
     setError('');
     setLoading(true);
     try {
-      const res = await fetch('/api/login', {
+      const res = await fetch('http://localhost:3000/api/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Server returned non-JSON response');
+      }
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'Login failed');
       onSuccess({ username });
@@ -71,11 +75,15 @@ function SignupForm({ onSuccess, onSwitch }) {
     setLoading(true);
     try {
       // Create account, then send user to login page
-      const res = await fetch('/api/signup', {
+      const res = await fetch('http://localhost:3000/api/signup', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password })
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Server returned non-JSON response');
+      }
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'Sign up failed');
       // After successful signup, navigate to login screen
