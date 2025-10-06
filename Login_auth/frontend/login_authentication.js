@@ -12,7 +12,15 @@ import { getFirestore, collection, doc, setDoc } from 'firebase/firestore';
 // --- Firebase and Environment Setup ---
 // These global variables are provided by the Canvas environment for secure initialization.
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};
+let firebaseConfig = {};
+if (typeof __firebase_config !== 'undefined') {
+    try {
+        firebaseConfig = JSON.parse(__firebase_config);
+    } catch (e) {
+        console.error('Invalid __firebase_config JSON. Using empty config.');
+        firebaseConfig = {};
+    }
+}
 const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
 
 // Helper to handle the async authentication process
